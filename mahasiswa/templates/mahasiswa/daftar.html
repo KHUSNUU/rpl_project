@@ -1,0 +1,221 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .container{
+        width: 95%;
+        max-width: 1200px;
+        margin: 40px auto;
+    }
+
+    .header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header h2{
+        font-size: 36px;
+        color: #38bdf8;
+        margin: 0;
+        text-shadow: 0 0 10px rgba(56,189,248,0.5);
+    }
+
+    .btn-tambah{
+        padding: 12px 22px;
+        background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        color: white;
+        text-decoration: none;
+        border-radius: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+        box-shadow: 0 0 15px rgba(14,165,233,0.3);
+    }
+
+    .btn-tambah:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(56,189,248,0.8);
+    }
+
+    .table-container{
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th{
+        background: rgba(14,165,233,0.2);
+        color: #38bdf8;
+        font-size: 16px;
+        padding: 18px;
+        text-align: left;
+    }
+
+    td{
+        padding: 16px 18px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+        color: #e2e8f0;
+    }
+
+    tr{
+        transition: 0.3s;
+    }
+
+    tr:hover{
+        background: rgba(255,255,255,0.05);
+    }
+
+    .aksi{
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-edit{
+        padding: 8px 16px;
+        background: rgba(59,130,246,0.2);
+        border: 1px solid #3b82f6;
+        color: #93c5fd;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-edit:hover{
+        background: #3b82f6;
+        color: white;
+        box-shadow: 0 0 12px #3b82f6;
+    }
+
+    .btn-hapus{
+        padding: 8px 16px;
+        background: rgba(239,68,68,0.2);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-hapus:hover{
+        background: #ef4444;
+        color: white;
+        box-shadow: 0 0 12px #ef4444;
+    }
+
+    .empty{
+        text-align: center;
+        padding: 30px;
+        color: #94a3b8;
+        font-size: 16px;
+    }
+
+    @media(max-width:768px){
+
+        .header{
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        table{
+            font-size: 14px;
+        }
+
+        th, td{
+            padding: 12px;
+        }
+    }
+
+</style>
+
+<div class="container">
+
+    <div class="header">
+
+        <h2>Daftar Mahasiswa</h2>
+
+        <a href="{% url 'tambah_mahasiswa' %}" class="btn-tambah">
+            + Tambah Mahasiswa
+        </a>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Program Studi</th>
+                <th>Angkatan</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% for mhs in mahasiswas %}
+
+            <tr>
+                <td>{{ mhs.nim }}</td>
+                <td>{{ mhs.nama }}</td>
+                <td>{{ mhs.programstudi }}</td>
+                <td>{{ mhs.angkatan }}</td>
+
+                <td>
+
+                    <div class="aksi">
+
+                        <a href="{% url 'edit_mahasiswa' mhs.id %}" class="btn-edit">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'hapus_mahasiswa' mhs.id %}"
+                           class="btn-hapus"
+                           onclick="return confirm('Yakin ingin menghapus data ini?')">
+
+                            Hapus
+
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="5" class="empty">
+                    Belum ada data mahasiswa.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

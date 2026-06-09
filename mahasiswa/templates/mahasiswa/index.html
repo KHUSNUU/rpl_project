@@ -1,0 +1,150 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body{
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+        overflow-x: hidden;
+    }
+
+    .hero{
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+    }
+
+    .hero::before{
+        content: '';
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: #0ea5e9;
+        filter: blur(180px);
+        opacity: 0.2;
+        top: -100px;
+        right: -100px;
+        z-index: 0;
+    }
+
+    .hero::after{
+        content: '';
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: #2563eb;
+        filter: blur(180px);
+        opacity: 0.2;
+        bottom: -100px;
+        left: -100px;
+        z-index: 0;
+    }
+
+    .hero-content{
+        position: relative;
+        z-index: 1;
+    }
+
+    .logo{
+        width: 140px;
+        margin-bottom: 25px;
+        animation: float 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 15px rgba(56,189,248,0.7));
+    }
+
+    @keyframes float{
+        0%{
+            transform: translateY(0px);
+        }
+        50%{
+            transform: translateY(-10px);
+        }
+        100%{
+            transform: translateY(0px);
+        }
+    }
+
+    .hero h2{
+        font-size: 48px;
+        margin-bottom: 15px;
+        color: #38bdf8;
+        text-shadow: 0 0 15px rgba(56,189,248,0.5);
+    }
+
+    .hero p{
+        font-size: 18px;
+        color: #cbd5e1;
+        max-width: 700px;
+        line-height: 1.8;
+        margin-bottom: 35px;
+    }
+
+    .btn{
+        display: inline-block;
+        padding: 14px 35px;
+        background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        color: white;
+        text-decoration: none;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+        box-shadow: 0 0 20px rgba(14,165,233,0.4);
+    }
+
+    .btn:hover{
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 0 30px rgba(56,189,248,0.8);
+    }
+
+    @media(max-width:768px){
+
+        .hero h2{
+            font-size: 32px;
+        }
+
+        .hero p{
+            font-size: 16px;
+        }
+
+        .logo{
+            width: 110px;
+        }
+    }
+</style>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <img src="{% static 'mahasiswa/img/logo-usm.png' %}" 
+             alt="logo" 
+             class="logo" />
+
+        <h2>Selamat Datang di Praktikum RPL</h2>
+
+        <p>
+            Sistem Informasi Mahasiswa berbasis Django dengan tampilan modern,
+            elegan, dan teknologi masa kini untuk mendukung pembelajaran
+            Rekayasa Perangkat Lunak.
+        </p>
+
+        <a href="{% url 'daftar_mahasiswa' %}" class="btn">
+            Mulai Sekarang
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
